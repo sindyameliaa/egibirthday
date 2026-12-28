@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="theme-color" content="#0d0618">
+<title>Happy 25th, Egi</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M21 4a13 13 0 1 0 7 20A11 11 0 0 1 21 4z' fill='%23f3e5ab'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<noscript><p style="padding:2rem">This little night sky needs JavaScript turned on.</p></noscript>
+<div class="nebula" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<nav class="progress" aria-label="Stages"></nav>
+
+<main>
+  <section class="stage active" data-stage="0" aria-label="The opening gate">
+    <div class="inner center">
+      <svg class="moon" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><mask id="m"><rect width="120" height="120" fill="#fff"/><circle cx="80" cy="46" r="38" fill="#000"/></mask></defs>
+        <circle cx="60" cy="60" r="44" fill="#f3e5ab" mask="url(#m)"/>
+      </svg>
+      <p class="hand" data-t="opening.label"></p>
+      <h1 tabindex="-1" data-t="opening.headline"></h1>
+      <p class="lede" data-t="opening.subtitle"></p>
+      <button class="btn" id="enter" data-t="opening.button"></button>
+      <p class="saved" hidden><span class="dot"></span><span data-t="finale.saved"></span></p>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="1" aria-label="Constellation memory map">
+    <div class="inner wide center">
+      <h2 tabindex="-1" data-t="ui.mapTitle"></h2>
+      <p class="lede" data-t="ui.mapHint"></p>
+      <div class="map">
+        <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <polyline class="wide-line" points="12,62 37,28 63,66 88,32" vector-effect="non-scaling-stroke"/>
+          <polyline class="tall-line" points="28,11 72,35 28,61 72,85" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </div>
+      <button class="btn ghost next" data-go="2" data-t="ui.toJar"></button>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="2" aria-label="Open When star jar">
+    <div class="inner wide center">
+      <h2 tabindex="-1" data-t="ui.jarTitle"></h2>
+      <p class="lede" data-t="jarIntro"></p>
+      <div class="cards"></div>
+      <button class="btn ghost next" data-go="3" data-t="ui.toLetter"></button>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="3" aria-label="Birthday letter">
+    <div class="inner">
+      <article class="glass letter-card">
+        <h2 tabindex="-1" data-t="mainLetter.header"></h2>
+        <hr>
+        <div class="prose" id="main-letter"></div>
+        <p class="sign"><span data-t="mainLetter.signOff"></span><br><span data-t="yourName"></span></p>
+      </article>
+      <div class="center"><button class="btn ghost next" data-go="4" data-t="ui.toWish"></button></div>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="4" aria-label="Make a wish">
+    <div class="inner center">
+      <form id="wish-form">
+        <h2 tabindex="-1" data-t="finale.prompt"></h2>
+        <label class="sr" for="wish">Your wish</label>
+        <input id="wish" type="text" maxlength="200" autocomplete="off" aria-describedby="wish-msg">
+        <p id="wish-msg" role="alert"></p>
+        <button class="btn" type="submit" data-t="finale.release"></button>
+        <button class="btn ghost" type="button" id="silent" data-t="finale.silent"></button>
+      </form>
+      <div id="closing" hidden>
+        <p class="closing" tabindex="-1" data-t="finale.closing" aria-live="polite"></p>
+        <button class="btn ghost" id="replay" data-t="finale.replay"></button>
+        <p class="saved"><span class="dot"></span><span data-t="finale.saved"></span></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<canvas id="trail" aria-hidden="true"></canvas>
+
+<button class="mute" type="button" aria-label="Mute music" aria-pressed="false"></button>
+
+<dialog id="memory" class="glass" aria-labelledby="m-title">
+  <button class="mute" type="button" aria-label="Mute music" aria-pressed="false"></button>
+  <button class="close" aria-label="Close">×</button>
+  <div class="scroll">
+    <p class="hand" id="m-sub"></p>
+    <h3 id="m-title"></h3>
+    <div class="gallery">
+      <div class="track-x" tabindex="0" aria-label="Photos, swipe or use arrow keys"></div>
+      <button class="arrow prev" aria-label="Previous photo">‹</button>
+      <button class="arrow nxt" aria-label="Next photo">›</button>
+    </div>
+    <div class="dots"></div>
+    <div class="prose" id="m-letter"></div>
+    <div class="era-nav"><button class="btn ghost" id="era-prev" data-t="ui.prevStar"></button><button class="btn ghost" id="era-next" data-t="ui.nextStar"></button></div>
+  </div>
+</dialog>
+
+<dialog id="reading" class="glass" aria-labelledby="r-title">
+  <button class="mute" type="button" aria-label="Mute music" aria-pressed="false"></button>
+  <button class="close" aria-label="Close">×</button>
+  <div class="scroll">
+    <h3 id="r-title"></h3>
+    <hr>
+    <div class="prose" id="r-letter"></div>
+    <hr>
+  </div>
+</dialog>
+
+<script src="./data/content.js"></script>
+<script src="./script.js"></script>
+</body>
+</html>
